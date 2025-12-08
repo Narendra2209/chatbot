@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
 
       // 👇 ADD THIS
       allowedHosts: [
-        "chatbot-xj5b.onrender.com"
+        "chatbot-k556.onrender.com/"
       ]
     },
 
