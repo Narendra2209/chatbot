@@ -208,15 +208,17 @@ const App: React.FC = () => {
       return;
     }
 
-    // Manager Login Flow (Strict Credentials)
+    // Manager Login Flow (Strict Password, Any Email)
     if (loginRole === 'manager') {
-      if (email === 'narendra@remote-teams.in' && password === 'Teams@2025') {
+      // Allow any manager email to support "different managers" on the same team
+      // But STRICTLY enforce the team password.
+      if (email && email.includes('@') && password === 'Teams@2025') {
         setCurrentUser(email);
         setUserRole('manager');
         setShowLoginModal(false);
         setAuthError('');
       } else {
-        setAuthError('Invalid credentials. Please contact administration.');
+        setAuthError('Invalid credentials. Password must be "Teams@2025".');
       }
     }
   };
@@ -374,7 +376,7 @@ const App: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                        placeholder="narendra@remote-teams.in"
+                        placeholder="any-manager@remote-teams.in"
                         autoFocus
                         required
                       />
@@ -440,7 +442,7 @@ const App: React.FC = () => {
                 <div className="mt-4 flex items-start gap-2 p-3 bg-blue-50 text-blue-800 rounded text-xs border border-blue-100">
                   <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <p>
-                    <strong>Note:</strong> Files are stored locally on this device's browser. If "Manager 1" and "Manager 2" share this device, they will see each other's files. Data does not sync across different computers.
+                    <strong>Shared Team Device:</strong> All managers logging into this device share the same document library. Files uploaded by Manager A will be visible to Manager B.
                   </p>
                 </div>
               </form>
