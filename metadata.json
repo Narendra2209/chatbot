@@ -1,0 +1,5 @@
+{
+  "name": "chatbot",
+  "description": "An intelligent document analysis tool. Upload PDF, Excel, CSV, DOCX, or TXT files to create an instant knowledge base and ask questions using Gemini 2.5 Flash.",
+  "requestFramePermissions": []
+}
